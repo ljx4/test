@@ -7,29 +7,39 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;overflow:hidden;width:100%;}
-body{background:#f0f4f8;color:#1f2937;}
+:root{--bg:#f0f4f8;--card:#fff;--text:#1f2937;--link:#2563eb;--tab-bg:#fff;--tab-text:#8a93a3;--active-bg:#dbeafe;--active-text:#1d4ed8;--sub:#6b7280;}
+body.dark{--bg:#121212;--card:#1e1e1e;--text:#f3f4f6;--link:#93c5fd;--tab-bg:#1e1e1e;--tab-text:#9ca3af;--active-bg:#1e3a8a;--active-text:#bfdbfe;--sub:#9ca3af;}
+body{background:var(--bg);color:var(--text);}
 .app{height:100%;display:flex;flex-direction:column;}
 .topbar{position:relative;overflow:hidden;padding:16px 0;font-size:18px;font-weight:700;}
-.title-track{position:absolute;top:0;left:0;bottom:0;width:200%;display:flex;transition:transform .28s cubic-bezier(.22,.61,.36,1);}
+.title-track{position:absolute;top:0;left:0;bottom:0;width:300%;display:flex;transition:transform .28s cubic-bezier(.22,.61,.36,1);}
 .title-track.dragging{transition:none;}
-.title-track span{flex:0 0 50%;width:50%;display:flex;align-items:center;justify-content:center;white-space:nowrap;}
+.title-track span{flex:0 0 33.333%;width:33.333%;display:flex;align-items:center;justify-content:center;white-space:nowrap;}
 
 .viewport{position:relative;flex:1;overflow:hidden;width:100%;}
-.track{position:absolute;top:0;left:0;bottom:0;width:200%;display:flex;transition:transform .28s cubic-bezier(.22,.61,.36,1);will-change:transform;contain:layout;}
+.track{position:absolute;top:0;left:0;bottom:0;width:300%;display:flex;transition:transform .28s cubic-bezier(.22,.61,.36,1);will-change:transform;contain:layout;}
 .track.dragging{transition:none;}
-.page{flex:0 0 50%;width:50%;height:100%;padding:16px;display:grid;gap:12px;align-content:start;overflow-y:auto;}
+.page{flex:0 0 33.333%;width:33.333%;height:100%;padding:16px 16px 110px;display:grid;gap:12px;align-content:start;overflow-y:auto;}
 .row-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .row-three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
 .row-three .item{min-height:44px;padding:10px 6px;}
 .row-three a{font-size:15px;}
-.item,.item-full{background:#fff;padding:16px;text-align:center;border-radius:14px;box-shadow:0 2px 10px #00000012;min-height:60px;display:flex;align-items:center;justify-content:center;}
-a{font-size:17px;color:#2563eb;text-decoration:none;white-space:nowrap;}
-.tabbar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:#fff;border-radius:22px;box-shadow:0 6px 20px #00000022;}
-.tabbar button{position:relative;z-index:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border-radius:16px;font-size:13px;color:#8a93a3;cursor:pointer;transition:color .25s ease,transform .15s ease;}
+.item,.item-full{background:var(--card);padding:16px;text-align:center;border-radius:14px;box-shadow:0 2px 10px #00000012;min-height:60px;display:flex;align-items:center;justify-content:center;}
+a{font-size:17px;color:var(--link);text-decoration:none;white-space:nowrap;}
+.theme-card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 2px 10px #00000012;}
+.theme-title{font-size:15px;font-weight:600;color:var(--sub);margin-bottom:12px;}
+.theme-row{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.theme-row button{position:relative;z-index:1;border:0;background:transparent;padding:12px 6px;border-radius:12px;font-size:15px;color:var(--tab-text);cursor:pointer;transition:color .22s ease,transform .15s ease;}
+.theme-row button.active{color:#fff;font-weight:600;}
+.theme-slider{position:absolute;top:0;bottom:0;left:0;width:calc((100% - 16px)/3);background:#0f766e;border-radius:12px;transition:transform .28s cubic-bezier(.22,.61,.36,1);z-index:0;}
+body.dark .theme-slider{background:#14b8a6;}
+.theme-card,.item,.item-full{transition:background .22s ease,color .22s ease;}
+.tabbar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:8px;background:var(--tab-bg);border-radius:22px;box-shadow:0 6px 20px #00000022;}
+.tabbar button{position:relative;z-index:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border-radius:16px;font-size:13px;color:var(--tab-text);cursor:pointer;transition:color .25s ease,transform .15s ease;}
 .tabbar button .icon{font-size:20px;line-height:1;}
-.tabbar button.active{color:#2563eb;font-weight:600;}
+.tabbar button.active{color:var(--active-text);font-weight:600;}
 .tabbar button:active{transform:scale(.96);}
-.slider{position:absolute;top:8px;bottom:8px;left:8px;width:calc(50% - 12px);background:#dbeafe;border-radius:16px;transition:transform .28s cubic-bezier(.22,.61,.36,1);z-index:0;}
+.slider{position:absolute;top:8px;bottom:8px;left:8px;width:calc((100% - 16px)/3);background:var(--active-bg);border-radius:16px;transition:transform .28s cubic-bezier(.22,.61,.36,1);z-index:0;}
 .tabbar.dragging .slider{transition:none;}
 .modal-mask{position:fixed;inset:0;background:#00000055;display:flex;align-items:center;justify-content:center;z-index:30;padding:24px;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease;}
 .modal-mask.show{opacity:1;visibility:visible;}
@@ -43,7 +53,7 @@ a{font-size:17px;color:#2563eb;text-decoration:none;white-space:nowrap;}
 </head>
 <body>
 <div class="app" id="app">
-    <div class="topbar"><div class="title-track" id="titleTrack"><span>软件导航</span><span>仓库与站点</span></div></div>
+    <div class="topbar"><div class="title-track" id="titleTrack"><span>软件导航</span><span>仓库与站点</span><span>设置</span></div></div>
     <div class="viewport" id="viewport">
         <div class="track" id="track">
             <section class="page" id="page1">
@@ -72,6 +82,17 @@ a{font-size:17px;color:#2563eb;text-decoration:none;white-space:nowrap;}
                     <div class="item" data-site="https://ljx4.github.io/3"><a href="javascript:void(0)">站点3</a></div>
                 </div>
             </section>
+            <section class="page" id="page3">
+                <div class="theme-card">
+                    <div class="theme-title">应用主题</div>
+                    <div class="theme-row">
+                        <div class="theme-slider" id="themeSlider"></div>
+                        <button class="active" data-theme="auto">跟随系统</button>
+                        <button data-theme="light">浅色</button>
+                        <button data-theme="dark">深色</button>
+                    </div>
+                </div>
+            </section>
         </div>
     </div>
 </div>
@@ -80,6 +101,7 @@ a{font-size:17px;color:#2563eb;text-decoration:none;white-space:nowrap;}
     <div class="slider" id="slider"></div>
     <button class="active" data-page="page1"><span class="icon">⌂</span>页面一</button>
     <button data-page="page2"><span class="icon">▦</span>页面二</button>
+    <button data-page="page3"><span class="icon">▤</span>设置</button>
 </nav>
 
 <div class="modal-mask" id="modal">
@@ -108,9 +130,24 @@ const modalTitle=document.getElementById('modalTitle');
 const openRepo=document.getElementById('openRepo');
 const openSite=document.getElementById('openSite');
 const modalCancel=document.getElementById('modalCancel');
+const themeButtons=[...document.querySelectorAll('.theme-row button')];
+const themeSlider=document.getElementById('themeSlider');
+const darkMedia=matchMedia('(prefers-color-scheme: dark)');
 let pendingSite=null;
+let theme='auto';
 let index=0,startX=0,startY=0,dx=0,dragging=false,horizontal=false;
 const threshold=60;
+
+function applyTheme(){
+    const dark=theme==='dark'||(theme==='auto'&&darkMedia.matches);
+    document.body.classList.toggle('dark',dark);
+    const active=themeButtons.findIndex(btn=>btn.dataset.theme===theme);
+    themeButtons.forEach(btn=>btn.classList.toggle('active',btn.dataset.theme===theme));
+    if(themeSlider&&themeButtons[active])themeSlider.style.transform=`translateX(${themeButtons[active].offsetLeft}px)`;
+}
+themeButtons.forEach(btn=>btn.addEventListener('click',()=>{theme=btn.dataset.theme;applyTheme();}));
+darkMedia.addEventListener('change',applyTheme);
+applyTheme();
 
 document.querySelectorAll('#page2 .row-three .item').forEach(item=>{
     item.addEventListener('click',e=>{
@@ -136,12 +173,13 @@ window.addEventListener('resize',measure);
 function sync(offsetPx){
     const width=lastWidth;
     const sliderWidth=lastSliderWidth;
+    const pageCount=pages.length;
     const x=-index*width + offsetPx;
     track.style.transform=`translateX(${x}px)`;
     titleTrack.style.transform=`translateX(${x}px)`;
-    const ratio=Math.max(0,Math.min(1,index - offsetPx/width));
-    slider.style.transform=`translateX(${ratio*sliderWidth}px)`;
-    const active=Math.round(ratio);
+    const active=Math.max(0,Math.min(pageCount-1,Math.round(index - offsetPx/width)));
+    const btn=buttons[active];
+    if(btn)slider.style.transform=`translateX(${btn.offsetLeft - 8}px)`;
     buttons.forEach((b,i)=>b.classList.toggle('active',i===active));
 }
 function render(){sync(0);}
