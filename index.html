@@ -6,7 +6,7 @@
 <title>软件导航</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;}
-html,body{height:100%;overflow:hidden;width:100%;}
+html,body{height:100%;overflow:hidden;width:100%;overscroll-behavior:none;position:fixed;inset:0;}
 :root{--bg:#f0f4f8;--card:#fff;--text:#1f2937;--link:#2563eb;--tab-bg:#fff;--tab-text:#8a93a3;--active-bg:#dbeafe;--active-text:#1d4ed8;--sub:#6b7280;--modal-bg:#fff;--modal-btn:#dbeafe;--modal-btn-text:#1d4ed8;--modal-cancel:#f1f5f9;--modal-cancel-text:#475569;}
 body.dark{--bg:#121212;--card:#1e1e1e;--text:#f3f4f6;--link:#93c5fd;--tab-bg:#1e1e1e;--tab-text:#9ca3af;--active-bg:#1e3a8a;--active-text:#bfdbfe;--sub:#9ca3af;--modal-bg:#242424;--modal-btn:#1e3a8a;--modal-btn-text:#bfdbfe;--modal-cancel:#333333;--modal-cancel-text:#d1d5db;}
 body{background:var(--bg);color:var(--text);}
@@ -34,6 +34,31 @@ a{font-size:17px;color:var(--link);text-decoration:none;white-space:nowrap;}
 .theme-slider{position:absolute;top:0;bottom:0;left:0;width:calc((100% - 16px)/3);background:#0f766e;border-radius:12px;transition:transform .28s cubic-bezier(.22,.61,.36,1);z-index:0;}
 body.dark .theme-slider{background:#14b8a6;}
 .theme-card,.item,.item-full{transition:background .22s ease,color .22s ease;}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0;}
+.setting-label{font-size:15px;color:var(--text);}
+.switch{position:relative;width:48px;height:28px;border:0;border-radius:14px;background:var(--tab-text);cursor:pointer;transition:background .22s ease;flex:0 0 auto;}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .22s ease;}
+.switch.on{background:#0f766e;}
+.switch.on::after{transform:translateX(20px);}
+.music-card{display:none;}
+.music-card.show{display:grid;gap:12px;}
+.music-head{display:flex;justify-content:space-between;gap:12px;}
+.music-title{font-size:15px;font-weight:600;color:var(--sub);}
+#playlistToggle{align-self:flex-start;margin-top:-2px;}
+.music-name{font-size:15px;color:var(--text);min-height:20px;display:flex;align-items:center;justify-content:center;}
+#playlistToggle{border:0;border-radius:10px;padding:8px 12px;font-size:13px;background:var(--modal-cancel);color:var(--modal-cancel-text);cursor:pointer;}
+.music-progress{width:100%;height:6px;border-radius:3px;background:var(--active-bg);appearance:none;}
+.music-progress::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:var(--link);}
+.music-controls{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;}
+.music-controls button{border:0;border-radius:12px;padding:12px 6px;font-size:15px;cursor:pointer;background:var(--active-bg);color:var(--active-text);}
+.music-controls button.stop{background:var(--modal-cancel);color:var(--modal-cancel-text);}
+.playlist-modal .modal{max-height:60%;display:grid;gap:10px;}
+.playlist{display:grid;gap:8px;max-height:180px;overflow-y:auto;}
+.playlist-empty{font-size:13px;color:var(--sub);text-align:center;padding:10px;}
+.playlist-item{background:var(--active-bg);border:0;border-radius:12px;padding:12px;text-align:left;cursor:pointer;color:var(--active-text);}
+.playlist-item.active{font-weight:600;}
+.playlist-meta{font-size:12px;opacity:.75;margin-top:2px;}
+
 .tabbar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:8px;background:var(--tab-bg);border-radius:22px;box-shadow:0 6px 20px #00000022;}
 .tabbar button{position:relative;z-index:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border-radius:16px;font-size:13px;color:var(--tab-text);cursor:pointer;transition:color .25s ease,transform .15s ease;}
 .tabbar button .icon{font-size:20px;line-height:1;}
@@ -92,6 +117,32 @@ body.dark .theme-slider{background:#14b8a6;}
                         <button data-theme="dark">深色</button>
                     </div>
                 </div>
+                <div class="theme-card">
+                    <div class="setting-row">
+                        <span class="setting-label">记住上次页面</span>
+                        <button class="switch" id="rememberPage" aria-label="记住上次页面"></button>
+                    </div>
+                </div>
+                <div class="theme-card">
+                    <div class="setting-row">
+                        <span class="setting-label">音乐播放器</span>
+                        <button class="switch" id="musicToggle" aria-label="音乐播放器"></button>
+                    </div>
+                </div>
+                <div class="theme-card music-card" id="musicCard">
+                    <div class="music-head">
+                        <span class="music-title">播放器</span>
+                        <button id="playlistToggle">歌单</button>
+                    </div>
+                    <div class="music-name" id="musicName">暂无音频文件</div>
+                    <input class="music-progress" id="musicProgress" type="range" min="0" max="100" value="0" aria-label="播放进度">
+                    <div class="music-controls">
+                        <button id="musicPrev">上一首</button>
+                        <button id="musicPlay">播放</button>
+                        <button id="musicNext">下一首</button>
+                        <button class="stop" id="musicStop">停止</button>
+                    </div>
+                </div>
             </section>
         </div>
     </div>
@@ -115,6 +166,16 @@ body.dark .theme-slider{background:#14b8a6;}
     </div>
 </div>
 
+<div class="modal-mask playlist-modal" id="playlistModal">
+    <div class="modal">
+        <h3>歌单</h3>
+        <div class="playlist" id="playlist"></div>
+        <div class="modal-actions">
+            <button class="cancel" id="playlistClose">关闭</button>
+        </div>
+    </div>
+</div>
+
 <script>
 const app=document.getElementById('app');
 const viewport=document.getElementById('viewport');
@@ -134,18 +195,22 @@ const themeButtons=[...document.querySelectorAll('.theme-row button')];
 const themeSlider=document.getElementById('themeSlider');
 const darkMedia=matchMedia('(prefers-color-scheme: dark)');
 let pendingSite=null;
-let theme='auto';
-let index=0,startX=0,startY=0,dx=0,dragging=false,horizontal=false;
+let theme=localStorage.getItem('nav-theme')||'auto';
+let rememberPage=localStorage.getItem('nav-remember-page')!=='off';
+let savedPage=Number(localStorage.getItem('nav-page'));
+let index=rememberPage&&Number.isInteger(savedPage)&&savedPage>=0&&savedPage<pages.length?savedPage:0;
+let startX=0,startY=0,dx=0,dragging=false,horizontal=false;
 const threshold=60;
 
 function applyTheme(){
     const dark=theme==='dark'||(theme==='auto'&&darkMedia.matches);
     document.body.classList.toggle('dark',dark);
+    if(!themeButtons.some(btn=>btn.dataset.theme===theme))theme='auto';
     const active=themeButtons.findIndex(btn=>btn.dataset.theme===theme);
     themeButtons.forEach(btn=>btn.classList.toggle('active',btn.dataset.theme===theme));
     if(themeSlider&&themeButtons[active])themeSlider.style.transform=`translateX(${themeButtons[active].offsetLeft}px)`;
 }
-themeButtons.forEach(btn=>btn.addEventListener('click',()=>{theme=btn.dataset.theme;applyTheme();}));
+themeButtons.forEach(btn=>btn.addEventListener('click',()=>{theme=btn.dataset.theme;localStorage.setItem('nav-theme',theme);applyTheme();}));
 darkMedia.addEventListener('change',applyTheme);
 applyTheme();
 
@@ -174,6 +239,7 @@ function sync(offsetPx){
     const width=lastWidth;
     const sliderWidth=lastSliderWidth;
     const pageCount=pages.length;
+    if((index===0&&offsetPx>0)||(index===pageCount-1&&offsetPx<0))offsetPx=0;
     const x=-index*width + offsetPx;
     track.style.transform=`translateX(${x}px)`;
     titleTrack.style.transform=`translateX(${x}px)`;
@@ -183,7 +249,87 @@ function sync(offsetPx){
     buttons.forEach((b,i)=>b.classList.toggle('active',i===active));
 }
 function render(){sync(0);}
-function go(i){index=Math.max(0,Math.min(pages.length-1,i));render();}
+function go(i){index=Math.max(0,Math.min(pages.length-1,i));if(rememberPage)localStorage.setItem('nav-page',index);render();}
+const rememberSwitch=document.getElementById('rememberPage');
+const musicCard=document.getElementById('musicCard');
+const musicToggle=document.getElementById('musicToggle');
+const musicName=document.getElementById('musicName');
+const musicProgress=document.getElementById('musicProgress');
+const musicPlay=document.getElementById('musicPlay');
+const musicPrev=document.getElementById('musicPrev');
+const musicNext=document.getElementById('musicNext');
+const musicStop=document.getElementById('musicStop');
+const playlist=[];
+const playlistBox=document.getElementById('playlist');
+const playlistToggle=document.getElementById('playlistToggle');
+const playlistModal=document.getElementById('playlistModal');
+const playlistClose=document.getElementById('playlistClose');
+let musicOn=localStorage.getItem('nav-music')==='on';
+let musicIndex=0;
+const audio=new Audio();
+function renderMusic(){
+    musicToggle.classList.toggle('on',musicOn);
+    musicCard.classList.toggle('show',musicOn);
+    const track=playlist[musicIndex];
+    musicName.textContent=track?`${track.name} - ${track.author||'未知作者'}`:'暂无音频文件';
+    musicPlay.textContent=audio.paused?'播放':'暂停';
+    musicProgress.value=audio.duration?Math.round(audio.currentTime/audio.duration*100):0;
+    playlistBox.innerHTML='';
+    if(!playlist.length){
+        const empty=document.createElement('div');
+        empty.className='playlist-empty';
+        empty.textContent='暂无曲目';
+        playlistBox.appendChild(empty);
+    }
+    playlist.forEach((item,i)=>{
+        const btn=document.createElement('button');
+        btn.className='playlist-item'+(i===musicIndex?' active':'');
+        btn.innerHTML=`<span>${item.name}</span><div class="playlist-meta">${item.author||'未知作者'}</div>`;
+        btn.addEventListener('click',()=>{musicIndex=i;audio.pause();renderMusic();});
+        playlistBox.appendChild(btn);
+    });
+}
+rememberSwitch.classList.toggle('on',rememberPage);
+rememberSwitch.addEventListener('click',()=>{
+    rememberPage=!rememberPage;
+    rememberSwitch.classList.toggle('on',rememberPage);
+    localStorage.setItem('nav-remember-page',rememberPage?'on':'off');
+    if(!rememberPage)localStorage.removeItem('nav-page');
+    else localStorage.setItem('nav-page',index);
+});
+musicToggle.addEventListener('click',()=>{
+    musicOn=!musicOn;
+    localStorage.setItem('nav-music',musicOn?'on':'off');
+    if(!musicOn)audio.pause();
+    renderMusic();
+});
+musicPlay.addEventListener('click',()=>{
+    if(!playlist[musicIndex])return;
+    if(audio.paused)audio.play();else audio.pause();
+    renderMusic();
+});
+musicPrev.addEventListener('click',()=>{
+    if(!playlist.length)return;
+    musicIndex=(musicIndex-1+playlist.length)%playlist.length;
+    audio.pause();
+    renderMusic();
+});
+musicNext.addEventListener('click',()=>{
+    if(!playlist.length)return;
+    musicIndex=(musicIndex+1)%playlist.length;
+    audio.pause();
+    renderMusic();
+});
+musicStop.addEventListener('click',()=>{audio.pause();audio.currentTime=0;renderMusic();});
+playlistToggle.addEventListener('click',()=>playlistModal.classList.add('show'));
+playlistClose.addEventListener('click',()=>playlistModal.classList.remove('show'));
+playlistModal.addEventListener('click',e=>{if(e.target===playlistModal)playlistModal.classList.remove('show');});
+audio.addEventListener('timeupdate',renderMusic);
+audio.addEventListener('ended',()=>musicNext.click());
+musicProgress.addEventListener('input',()=>{
+    if(audio.duration)audio.currentTime=audio.duration*musicProgress.value/100;
+});
+renderMusic();
 buttons.forEach(btn=>btn.addEventListener('click',()=>go(pages.indexOf(document.getElementById(btn.dataset.page)))));
 
 app.addEventListener('touchstart',e=>{
