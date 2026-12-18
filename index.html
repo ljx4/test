@@ -23,11 +23,18 @@ body{background:var(--bg);color:var(--text);}
 .row-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .row-three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
 .row-three .item{min-height:44px;padding:10px 6px;}
-.row-three a{font-size:15px;}
-.item,.item-full{background:var(--card);padding:16px;text-align:center;border-radius:14px;box-shadow:0 2px 10px #00000012;min-height:60px;display:flex;align-items:center;justify-content:center;}
+.row-three button{font-size:15px;color:var(--link);}
+.item,.item-full{background:var(--card);color:inherit;padding:16px;text-align:center;border:0;border-radius:14px;box-shadow:0 2px 10px #00000012;min-height:60px;display:flex;align-items:center;justify-content:center;font:inherit;cursor:pointer;}
 a{font-size:17px;color:var(--link);text-decoration:none;white-space:nowrap;}
 .theme-card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 2px 10px #00000012;}
 .theme-title{font-size:15px;font-weight:600;color:var(--sub);margin-bottom:12px;}
+.about-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:var(--card);appearance:none;font:inherit;cursor:pointer;text-align:left;color:var(--text);}
+.about-entry .theme-title{margin-bottom:0;}
+.about-arrow{color:var(--sub);font-size:20px;}
+.about-panel{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding:16px 16px 110px;background:var(--bg);color:var(--text);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .24s ease,transform .24s ease,visibility .24s ease;}
+.about-panel.show{opacity:1;visibility:visible;transform:translateY(0);}
+.about-topbar{position:relative;display:flex;align-items:center;justify-content:center;height:40px;font-size:18px;font-weight:700;}
+.about-back{position:absolute;left:0;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--text);font-size:26px;line-height:1;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
 .theme-row{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
 .theme-row button{position:relative;z-index:1;border:0;background:transparent;padding:12px 6px;border-radius:12px;font-size:15px;color:var(--tab-text);cursor:pointer;transition:color .22s ease,transform .15s ease;}
 .theme-row button.active{color:#fff;font-weight:600;}
@@ -46,11 +53,11 @@ body.dark .theme-slider{background:#14b8a6;}
 .music-title{font-size:15px;font-weight:600;color:var(--sub);}
 #playlistToggle{align-self:flex-start;margin-top:-2px;}
 .music-name{font-size:15px;color:var(--text);min-height:20px;display:flex;align-items:center;justify-content:center;}
-#playlistToggle{border:0;border-radius:10px;padding:8px 12px;font-size:13px;background:var(--modal-cancel);color:var(--modal-cancel-text);cursor:pointer;}
+#playlistToggle{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;appearance:none;background:var(--modal-cancel);color:var(--modal-cancel-text);cursor:pointer;}
 .music-progress{width:100%;height:6px;border-radius:3px;background:var(--active-bg);appearance:none;}
 .music-progress::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:var(--link);}
 .music-controls{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;}
-.music-controls button{border:0;border-radius:12px;padding:12px 6px;font-size:15px;cursor:pointer;background:var(--active-bg);color:var(--active-text);}
+.music-controls button{border:0;border-radius:12px;padding:12px 6px;font:inherit;font-size:15px;appearance:none;cursor:pointer;background:var(--active-bg);color:var(--active-text);}
 .music-controls button.stop{background:var(--modal-cancel);color:var(--modal-cancel-text);}
 .playlist-modal .modal{max-height:60%;display:grid;gap:10px;}
 .playlist{display:grid;gap:8px;max-height:180px;overflow-y:auto;}
@@ -58,12 +65,12 @@ body.dark .theme-slider{background:#14b8a6;}
 .playlist-item{background:var(--active-bg);border:0;border-radius:12px;padding:12px;text-align:left;cursor:pointer;color:var(--active-text);}
 .playlist-item.active{font-weight:600;}
 
-.tabbar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:8px;background:var(--tab-bg);border-radius:22px;box-shadow:0 6px 20px #00000022;}
-.tabbar button{position:relative;z-index:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border-radius:16px;font-size:13px;color:var(--tab-text);cursor:pointer;transition:color .25s ease,transform .15s ease;}
+.tabbar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:8px;background:var(--tab-bg);border-radius:28px;box-shadow:0 6px 20px #00000022;}
+.tabbar button{position:relative;z-index:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border-radius:22px;font-size:13px;color:var(--tab-text);cursor:pointer;transition:color .25s ease,transform .15s ease;}
 .tabbar button .icon{font-size:20px;line-height:1;}
 .tabbar button.active{color:var(--active-text);font-weight:600;}
 .tabbar button:active{transform:scale(.96);}
-.slider{position:absolute;top:8px;bottom:8px;left:8px;width:calc((100% - 16px)/3);background:var(--active-bg);border-radius:16px;transition:transform .28s cubic-bezier(.22,.61,.36,1);z-index:0;}
+.slider{position:absolute;top:8px;bottom:8px;left:8px;width:calc((100% - 16px)/3);background:var(--active-bg);border-radius:22px;transition:transform .28s cubic-bezier(.22,.61,.36,1);z-index:0;}
 .tabbar.dragging .slider{transition:none;}
 .modal-mask{position:fixed;inset:0;background:#00000055;display:flex;align-items:center;justify-content:center;z-index:30;padding:24px;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease;}
 .modal-mask.show{opacity:1;visibility:visible;}
@@ -86,8 +93,10 @@ body.dark .theme-slider{background:#14b8a6;}
                     <div class="item"><a href="https://web.wechat.com" target="_blank">网页版微信</a></div>
                 </div>
                 <div class="item-full"><a href="https://im.qq.com/pcqq/" target="_blank">电脑版QQ下载</a></div>
-                <div class="item-full"><a href="https://www.douyin.com" target="_blank">抖音网页版</a></div>
-                <div class="item-full"><a href="https://www.kuaishou.com" target="_blank">快手网页版</a></div>
+                <div class="row-two">
+                    <div class="item"><a href="https://www.douyin.com" target="_blank">抖音网页版</a></div>
+                    <div class="item"><a href="https://www.kuaishou.com" target="_blank">快手网页版</a></div>
+                </div>
                 <div class="row-two">
                     <div class="item"><a href="https://app.bilibili.com/" target="_blank">B站电脑版下载</a></div>
                     <div class="item"><a href="https://www.bilibili.com" target="_blank">B站网页版</a></div>
@@ -101,9 +110,9 @@ body.dark .theme-slider{background:#14b8a6;}
             <section class="page" id="page2">
                 <div class="item-full"><a href="https://github.com/ljx4/ljx4.github.io" target="_blank">本GitHub仓库</a></div>
                 <div class="row-three">
-                    <div class="item" data-site="https://ljx4.github.io/1"><a href="javascript:void(0)">站点1</a></div>
-                    <div class="item" data-site="https://ljx4.github.io/2"><a href="javascript:void(0)">站点2</a></div>
-                    <div class="item" data-site="https://ljx4.github.io/3"><a href="javascript:void(0)">站点3</a></div>
+                    <button type="button" class="item" data-site="https://ljx4.github.io/1" data-repo="https://github.com/ljx4/1"><span>站点1</span></button>
+                    <button type="button" class="item" data-site="https://ljx4.github.io/2" data-repo="https://github.com/ljx4/2"><span>站点2</span></button>
+                    <button type="button" class="item" data-site="https://ljx4.github.io/3" data-repo="https://github.com/ljx4/3"><span>站点3</span></button>
                 </div>
             </section>
             <section class="page" id="page3">
@@ -142,6 +151,10 @@ body.dark .theme-slider{background:#14b8a6;}
                         <button class="stop" id="musicStop">停止</button>
                     </div>
                 </div>
+                <button type="button" class="theme-card about-entry" id="aboutEntry" aria-label="关于">
+                    <span class="theme-title">关于</span>
+                    <span class="about-arrow">›</span>
+                </button>
             </section>
         </div>
     </div>
@@ -175,6 +188,28 @@ body.dark .theme-slider{background:#14b8a6;}
     </div>
 </div>
 
+<div class="about-panel" id="aboutPanel">
+    <div class="about-topbar">
+        <button class="about-back" id="aboutBack" aria-label="返回设置">‹</button>
+        <span>关于</span>
+    </div>
+    <div class="theme-card">
+        <div class="theme-title">站点信息</div>
+        <div class="setting-row">
+            <span class="setting-label">个人静态导航页面</span>
+        </div>
+        <div class="setting-row">
+            <span class="setting-label">制作人：陈亿城</span>
+        </div>
+        <div class="setting-row">
+            <span class="setting-label">仓库：<a href="https://github.com/ljx4/ljx4.github.io" target="_blank" rel="noopener" style="font-size:13px;">ljx4.github.io</a></span>
+        </div>
+        <div class="setting-row">
+            <span class="setting-label">站点：<a href="https://ljx4.github.io/" target="_blank" rel="noopener" style="font-size:13px;">ljx4.github.io</a></span>
+        </div>
+    </div>
+</div>
+
 <script>
 const app=document.getElementById('app');
 const viewport=document.getElementById('viewport');
@@ -190,10 +225,14 @@ const modalTitle=document.getElementById('modalTitle');
 const openRepo=document.getElementById('openRepo');
 const openSite=document.getElementById('openSite');
 const modalCancel=document.getElementById('modalCancel');
+const aboutEntry=document.getElementById('aboutEntry');
+const aboutPanel=document.getElementById('aboutPanel');
+const aboutBack=document.getElementById('aboutBack');
 const themeButtons=[...document.querySelectorAll('.theme-row button')];
 const themeSlider=document.getElementById('themeSlider');
 const darkMedia=matchMedia('(prefers-color-scheme: dark)');
 let pendingSite=null;
+let pendingRepo=null;
 let theme=localStorage.getItem('nav-theme')||'auto';
 let rememberPage=localStorage.getItem('nav-remember-page')!=='off';
 let savedPage=Number(localStorage.getItem('nav-page'));
@@ -217,15 +256,18 @@ document.querySelectorAll('#page2 .row-three .item').forEach(item=>{
     item.addEventListener('click',e=>{
         e.preventDefault();
         pendingSite=item.dataset.site;
-        modalTitle.textContent='打开 '+item.querySelector('a').textContent;
+        pendingRepo=item.dataset.repo||repoUrl;
+        modalTitle.textContent='打开 '+item.textContent.trim();
         modal.classList.add('show');
     });
 });
-openRepo.addEventListener('click',()=>{window.open(repoUrl,'_blank');closeModal();});
+openRepo.addEventListener('click',()=>{window.open(pendingRepo||repoUrl,'_blank');closeModal();});
 openSite.addEventListener('click',()=>{if(pendingSite)window.open(pendingSite,'_blank');closeModal();});
 modalCancel.addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
-function closeModal(){modal.classList.remove('show');pendingSite=null;}
+function closeModal(){modal.classList.remove('show');pendingSite=null;pendingRepo=null;}
+aboutEntry.addEventListener('click',e=>{e.preventDefault();aboutPanel.classList.add('show');});
+aboutBack.addEventListener('click',()=>aboutPanel.classList.remove('show'));
 
 let lastWidth=0,lastSliderWidth=0;
 function measure(){
@@ -259,22 +301,24 @@ const musicPrev=document.getElementById('musicPrev');
 const musicNext=document.getElementById('musicNext');
 const musicStop=document.getElementById('musicStop');
 const musicApi='https://api.github.com/repos/ljx4/ljx4.github.io/contents/Music';
+const audioBase='https://ljx4.github.io/Music/';
 const audioExt=/\.(mp3|wav|m4a|ogg)$/i;
 let playlist=[];
 let musicLoaded=false;
 let musicLoadFailed=false;
+let audioFailed=false;
 const playlistBox=document.getElementById('playlist');
 const playlistToggle=document.getElementById('playlistToggle');
 const playlistModal=document.getElementById('playlistModal');
 const playlistClose=document.getElementById('playlistClose');
-let musicOn=localStorage.getItem('nav-music')==='on';
+let musicOn=localStorage.getItem('nav-music')!=='off';
 let musicIndex=0;
 const audio=new Audio();
 function renderMusic(){
     musicToggle.classList.toggle('on',musicOn);
     musicCard.classList.toggle('show',musicOn);
     const track=playlist[musicIndex];
-    musicName.textContent=track?track.name:'暂无音频文件';
+    musicName.textContent=audioFailed?'音频加载失败':track?track.name:'暂无音频文件';
     musicPlay.textContent=audio.paused?'播放':'暂停';
     musicProgress.value=audio.duration?Math.round(audio.currentTime/audio.duration*100):0;
     playlistBox.innerHTML='';
@@ -291,6 +335,7 @@ function renderMusic(){
         btn.addEventListener('click',()=>{
             musicIndex=i;
             audio.src=item.src;
+            audio.load();
             audio.pause();
             renderMusic();
         });
@@ -314,7 +359,7 @@ musicToggle.addEventListener('click',()=>{
 function playCurrent(){
     const track=playlist[musicIndex];
     if(!track)return;
-    if(audio.src!==track.src)audio.src=track.src;
+    if(audio.src!==track.src){audio.src=track.src;audio.load();}
     if(audio.paused)audio.play();else audio.pause();
     renderMusic();
 }
@@ -325,9 +370,10 @@ async function loadMusic(){
         const res=await fetch(musicApi,{headers:{Accept:'application/vnd.github+json'}});
         if(!res.ok)throw new Error('HTTP '+res.status);
         const files=await res.json();
-        playlist=files.filter(f=>f.type==='file'&&audioExt.test(f.name)).map(f=>({name:f.name,src:f.download_url||f.path}));
+        audioFailed=false;
+        playlist=files.filter(f=>f.type==='file'&&audioExt.test(f.name)).map(f=>({name:f.name,src:audioBase+encodeURIComponent(f.name)}));
         musicLoaded=true;
-        if(playlist[musicIndex])audio.src=playlist[musicIndex].src;
+        if(playlist[musicIndex]){audio.src=playlist[musicIndex].src;audio.load();}
     }catch(e){
         musicLoadFailed=true;
     }
@@ -339,6 +385,7 @@ musicPrev.addEventListener('click',()=>{
     musicIndex=(musicIndex-1+playlist.length)%playlist.length;
     const track=playlist[musicIndex];
     audio.src=track.src;
+    audio.load();
     audio.pause();
     renderMusic();
 });
@@ -347,6 +394,7 @@ musicNext.addEventListener('click',()=>{
     musicIndex=(musicIndex+1)%playlist.length;
     const track=playlist[musicIndex];
     audio.src=track.src;
+    audio.load();
     audio.pause();
     renderMusic();
 });
@@ -354,6 +402,7 @@ musicStop.addEventListener('click',()=>{audio.pause();audio.currentTime=0;render
 playlistToggle.addEventListener('click',()=>playlistModal.classList.add('show'));
 playlistClose.addEventListener('click',()=>playlistModal.classList.remove('show'));
 playlistModal.addEventListener('click',e=>{if(e.target===playlistModal)playlistModal.classList.remove('show');});
+audio.addEventListener('error',()=>{audioFailed=true;renderMusic();});
 audio.addEventListener('timeupdate',renderMusic);
 audio.addEventListener('ended',()=>musicNext.click());
 musicProgress.addEventListener('input',()=>{
