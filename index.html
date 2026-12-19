@@ -286,7 +286,7 @@ function sync(offsetPx){
     titleTrack.style.transform=`translateX(${x}px)`;
     const active=Math.max(0,Math.min(pageCount-1,Math.round(index - offsetPx/width)));
     const btn=buttons[active];
-    if(btn)slider.style.transform=`translateX(${btn.offsetLeft - 5}px)`;
+    if(btn)slider.style.transform=`translateX(${btn.offsetLeft}px)`;
     buttons.forEach((b,i)=>b.classList.toggle('active',i===active));
 }
 function render(){sync(0);}
