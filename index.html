@@ -276,20 +276,15 @@ aboutEntry.addEventListener('click',e=>{e.preventDefault();aboutPanel.classList.
 aboutBack.addEventListener('click',()=>aboutPanel.classList.remove('show'));
 
 const currentTimeLabel=document.getElementById('currentTimeLabel');
-const weekNames=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
 function pad(n){return String(n).padStart(2,'0');}
 function updateCurrentTime(){
     const d=new Date();
-    const ms=String(d.getMilliseconds()).padStart(3,'0');
-    const h12=d.getHours()%12||12;
-    const ampm=d.getHours()<12?'上午':'下午';
     const date=`${d.getFullYear()}年${pad(d.getMonth()+1)}月${pad(d.getDate())}日`;
-    const week=weekNames[d.getDay()];
-    const time=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}.${ms}`;
-    currentTimeLabel.textContent=`当前时间：${date} ${week} ${time}（${ampm} ${pad(h12)}时${pad(d.getMinutes())}分${pad(d.getSeconds())}秒）`;
+    const time=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    currentTimeLabel.textContent=`当前时间：${date} ${time}`;
 }
 updateCurrentTime();
-setInterval(updateCurrentTime,100);
+setInterval(updateCurrentTime,1000);
 
 let lastWidth=0,lastSliderWidth=0;
 function measure(){
